@@ -9,6 +9,16 @@ function App() {
     projects: []
   });
 
+  function handleCancelAddProject() {
+    setProjectsState((prevState) => {
+      console.log("CANCEL")
+      return {
+        ...prevState,
+        selectedProject: undefined,
+      };
+    });
+  }
+
   function handleStartAddNewProject() {
     setProjectsState(prevState => {
       return {
@@ -37,7 +47,7 @@ function App() {
   let content;
 
   if (projectsState.selectedProject === null) {
-    content = <NewProject onAddProj={handleAddNewProject} />
+    content = <NewProject onAddProj={handleAddNewProject} onCancelProj={handleCancelAddProject} />
   } else if (projectsState.selectedProject === undefined) {
     content = <NoProjectSelected onStartAddNewProject={handleStartAddNewProject} />
   } else {
