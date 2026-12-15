@@ -19,9 +19,10 @@ function App() {
   };
 
   function handleAddNewProject(newPrj) {
+    const genId = crypto?.randomUUID?.() ?? `${Date.now()}-${Math.random()}`;
     const newProject = {
       ...newPrj,
-      id: Math.random()
+      id: genId,
     }
 
     setProjectsState(prevState => {

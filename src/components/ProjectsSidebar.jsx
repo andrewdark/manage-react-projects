@@ -1,4 +1,3 @@
-import { list } from 'postcss';
 import Button from './Button';
 
 const ProjectsSidebar = ({ onStartAddNewProject, projects }) => {
@@ -10,7 +9,7 @@ const ProjectsSidebar = ({ onStartAddNewProject, projects }) => {
         </div>
         <ul className='mt-8'>
             {projects.map(prj => <li key={prj.id}>
-                <button className='w-full text-leftw-full text-left px-2 py-1 rounded-sm my-1 hover:text-stone-200 hover:bg-stone-800'>{prj.title}</button>
+                <button className='w-full text-left px-2 py-1 rounded-sm my-1 hover:text-stone-200 hover:bg-stone-800'>{prj.title}</button>
             </li>)}
         </ul>
     </aside>);
