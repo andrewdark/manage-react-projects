@@ -18,10 +18,25 @@ function App() {
     })
   };
 
+  function handleAddNewProject(newPrj) {
+    const newProject = {
+      ...newPrj,
+      id: Math.random()
+    }
+
+    setProjectsState(prevState => {
+      return {
+        ...prevState,
+        projects: [...prevState.projects, newProject],
+        selectedProject: undefined,
+      };
+    })
+  };
+
   let content;
 
   if (projectsState.selectedProject === null) {
-    content = <NewProject />
+    content = <NewProject onAddProj={handleAddNewProject} />
   } else if (projectsState.selectedProject === undefined) {
     content = <NoProjectSelected onStartAddNewProject={handleStartAddNewProject} />
   } else {
@@ -31,7 +46,7 @@ function App() {
 
   return (
     <main className='h-screen my-4 flex gap-8'>
-      <ProjectsSidebar onStartAddNewProject={handleStartAddNewProject} />
+      <ProjectsSidebar onStartAddNewProject={handleStartAddNewProject} projects={projectsState.projects} />
       {content}
     </main>
   );
