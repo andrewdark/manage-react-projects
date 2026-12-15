@@ -1,8 +1,10 @@
+import ProjectsSidebar from './components/ProjectsSidebar';
+
 function App() {
   return (
-    <>
-      <h1 className="my-8 text-center text-5xl font-bold text-emerald-700">Hello Worm</h1>
-    </>
+    <main className='h-screen my-4'>
+      <ProjectsSidebar />
+    </main>
   );
 }
 
