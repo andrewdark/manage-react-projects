@@ -49,7 +49,7 @@ jobs:
   # Етап 2: Публікація на GitHub Pages
   deploy:
     environment:
-      name: github-pages
+      name: gitbub-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     needs: build
