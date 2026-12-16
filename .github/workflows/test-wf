@@ -5,16 +5,17 @@ on:
     branches: ["main"] # Деплой запускається при пуші в гілку main
   workflow_dispatch:   # Дозволяє запускати деплой вручну з вкладки Actions
 
-# Встановлюємо права доступу для токена GITHUB_TOKEN
+# Права доступу для GITHUB_TOKEN
 permissions:
   contents: read
   pages: write
   id-token: write
 
-# Дозволяє лише один одночасний деплой, скасовуючи попередні, якщо вони в черзі
+# Ізолюємо чергу на гілку та скасовуємо попередні незавершені запуски,
+# щоб уникнути конфліктів і дублювання артефактів
 concurrency:
-  group: "pages"
-  cancel-in-progress: false
+  group: "pages-${{ github.ref }}"
+  cancel-in-progress: true
 
 jobs:
   # Етап 1: Збірка проєкту
@@ -27,8 +28,8 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: "22" # або інша потрібна версія (20, 22)
-          cache: 'npm'
+          node-version: "22"
+          cache: "npm"
 
       - name: Install dependencies
         run: npm ci
@@ -40,11 +41,10 @@ jobs:
         uses: actions/configure-pages@v5
 
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v4
         with:
-          # Вкажіть папку зі зібраним проєктом:
-          # для Vite це зазвичай './dist', для Create React App — './build', для чистого HTML — './'
-          path: './dist'
+          # Вкажіть директорію зібраного проєкту ('./dist', './build' або '.')
+          path: "./dist"
 
   # Етап 2: Публікація на GitHub Pages
   deploy:
@@ -56,4 +56,4 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
