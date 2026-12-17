@@ -84,8 +84,6 @@ function App() {
       const prevSelectedProjectId = prevState.selectedProjectId;
       if (prevState.tasks.length > 0 && prevSelectedProjectId) {
         for (const task of prevState.tasks) {
-          console.log("task: ", task);
-          console.log("prevSelectedProjectId: ", prevSelectedProjectId);
           if (task.projectId === prevSelectedProjectId) {
             handleDeleteTask(task.id)
           }
