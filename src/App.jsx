@@ -2,19 +2,29 @@ import { useState } from 'react';
 import NewProject from './components/NewProject';
 import NoProjectSelected from './components/NoProjectSelected';
 import ProjectsSidebar from './components/ProjectsSidebar';
+import SelectedProject from './components/SelectedProject';
 
 function App() {
   const [projectsState, setProjectsState] = useState({
-    selectedProject: undefined,
-    projects: []
+    selectedProjectId: undefined,
+    projects: [],
+    tasks: [],
   });
+
+  function handleAddTask(text) {
+
+  }
+
+  function handleDeleteTask() {
+
+  }
 
   function handleCancelAddProject() {
     setProjectsState((prevState) => {
       console.log("CANCEL")
       return {
         ...prevState,
-        selectedProject: undefined,
+        selectedProjectId: undefined,
       };
     });
   }
@@ -23,41 +33,73 @@ function App() {
     setProjectsState(prevState => {
       return {
         ...prevState,
-        selectedProject: null,
+        selectedProjectId: null,
       };
     })
   };
 
+  function handleSelectProject(id) {
+
+    setProjectsState((prevState) => {
+      return {
+        ...prevState,
+        selectedProjectId: id,
+      };
+    });
+  }
+
   function handleAddNewProject(newPrj) {
     const genId = crypto?.randomUUID?.() ?? `${Date.now()}-${Math.random()}`;
-    const newProject = {
-      ...newPrj,
-      id: genId,
-    }
+    const newProject = { ...newPrj, id: genId, };
 
     setProjectsState(prevState => {
       return {
         ...prevState,
         projects: [...prevState.projects, newProject],
-        selectedProject: undefined,
+        selectedProjectId: undefined,
       };
     })
   };
 
-  let content;
+  function handleDeleteProject() {
+    setProjectsState((prevState) => {
+      return {
+        ...prevState,
+        selectedProjectId: undefined,
+        projects: prevState.projects.filter(
+          (project) => project.id !== prevState.selectedProjectId
+        ),
+      };
+    });
+  }
 
-  if (projectsState.selectedProject === null) {
+  const selectedProject = projectsState.projects.find(
+    (elem) => elem.id === projectsState.selectedProjectId
+  );
+
+  let content = (
+    <SelectedProject
+      project={selectedProject}
+      onDelete={handleDeleteProject}
+      onAddTask={handleAddTask}
+      onDeleteTask={handleDeleteTask}
+      tasks={projectsState.tasks}
+    />
+  );
+
+  if (projectsState.selectedProjectId === null) {
     content = <NewProject onAddProj={handleAddNewProject} onCancelProj={handleCancelAddProject} />
-  } else if (projectsState.selectedProject === undefined) {
+  } else if (projectsState.selectedProjectId === undefined) {
     content = <NoProjectSelected onStartAddNewProject={handleStartAddNewProject} />
-  } else {
-
   }
 
 
   return (
     <main className='h-screen my-4 flex gap-8'>
-      <ProjectsSidebar onStartAddNewProject={handleStartAddNewProject} projects={projectsState.projects} />
+      <ProjectsSidebar onStartAddNewProject={handleStartAddNewProject}
+        onSelectProject={handleSelectProject}
+        projects={projectsState.projects}
+        selectedProjectId={projectsState.selectedProjectId} />
       {content}
     </main>
   );
