@@ -25,7 +25,7 @@ const SelectedProject = ({ project, onDelete, onAddTask, onDeleteTask, tasks }) 
                 {project.description}
             </p>
         </header>
-        <Tasks onAdd={onAddTask} onDelete={onDeleteTask} tasks={tasks} />
+        <Tasks onAddTask={onAddTask} onDeleteTask={onDeleteTask} tasks={tasks} />
     </div>);
 }
 

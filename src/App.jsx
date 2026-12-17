@@ -12,11 +12,28 @@ function App() {
   });
 
   function handleAddTask(text) {
+    setProjectsState((prevState) => {
+      const taskId = Math.random();
+      const newTask = {
+        text: text,
+        projectId: prevState.selectedProjectId,
+        id: taskId,
+      };
 
+      return {
+        ...prevState,
+        tasks: [newTask, ...prevState.tasks,],
+      };
+    });
   }
 
-  function handleDeleteTask() {
-
+  function handleDeleteTask(id) {
+    setProjectsState((prevState) => {
+      return {
+        ...prevState,
+        tasks: prevState.tasks.filter((task) => task.id !== id),
+      };
+    });
   }
 
   function handleCancelAddProject() {
@@ -62,7 +79,18 @@ function App() {
   };
 
   function handleDeleteProject() {
+
     setProjectsState((prevState) => {
+      const prevSelectedProjectId = prevState.selectedProjectId;
+      if (prevState.tasks.length > 0 && prevSelectedProjectId) {
+        for (const task of prevState.tasks) {
+          console.log("task: ", task);
+          console.log("prevSelectedProjectId: ", prevSelectedProjectId);
+          if (task.projectId === prevSelectedProjectId) {
+            handleDeleteTask(task.id)
+          }
+        }
+      }
       return {
         ...prevState,
         selectedProjectId: undefined,
