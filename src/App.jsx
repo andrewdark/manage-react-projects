@@ -82,11 +82,10 @@ function App() {
 
     setProjectsState((prevState) => {
       const prevSelectedProjectId = prevState.selectedProjectId;
-      if (prevState.tasks.length > 0 && prevSelectedProjectId) {
-        for (const task of prevState.tasks) {
-          if (task.projectId === prevSelectedProjectId) {
-            handleDeleteTask(task.id)
-          }
+      if (prevSelectedProjectId) {
+        const newArrayWithTasks = prevState.tasks.filter((task) => task.projectId === prevSelectedProjectId);
+        for (const task of newArrayWithTasks) {
+          handleDeleteTask(task.id)
         }
       }
       return {
@@ -109,7 +108,7 @@ function App() {
       onDelete={handleDeleteProject}
       onAddTask={handleAddTask}
       onDeleteTask={handleDeleteTask}
-      tasks={projectsState.tasks}
+      tasks={projectsState.tasks.filter((task) => task.projectId === projectsState.selectedProjectId)}
     />
   );
 
